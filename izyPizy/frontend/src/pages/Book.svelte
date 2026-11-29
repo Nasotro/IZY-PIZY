@@ -144,7 +144,7 @@
   onMount(loadStories);
 </script>
 
-<div class="w-full mx-auto px-4 py-6 md:py-8 lg:py-10 space-y-6 md:space-y-8">
+<div class="w-full mx-auto px-4 py-4 md:py-8 lg:py-10 space-y-4 md:space-y-8">
   <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
     <h1 class="text-2xl md:text-3xl font-display" style="color: var(--color-secondary);">📖 Story Book</h1>
     <div class="flex items-center gap-2">

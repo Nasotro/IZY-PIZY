@@ -46,7 +46,7 @@
   }
 </script>
 
-<div class="w-full p-4 pb-24 sm:p-6 md:p-8 lg:p-10">
+<div class="w-full p-4 sm:p-6 md:p-8 lg:p-10">
   <div class="flex items-center justify-between mb-4 md:mb-6">
     <h1 class="text-2xl md:text-3xl font-display" style="color: var(--color-secondary);">Dictionary</h1>
     <button
