@@ -178,6 +178,15 @@ The builder-check review raised 6 questions. Resolution of each:
 6. **"Rejouer les ratées" = cards marked "Je savais pas" in the session just
    finished** (session-local array). The per-card last result is still persisted
    in `izipizy_flashcards` for future use but is not used by this button in V1.
+7. **Infinite replayability (owner requirement): every mode must be replayable
+   endlessly.**
+   - `digit`: when the position reaches the end of pi (~999 digits), show an
+     "end of pi reached" state with a Restart button (reset to 0), and handle
+     the `verifyDigit` 400 gracefully instead of silently ignoring it.
+   - `block`: the done state at `maxGroup` offers Restart; when the Book grows,
+     `maxGroup` grows, so the mode extends automatically.
+   - `position`: random draws by design, endless; counters are cumulative.
+   - `flashcards`: reshuffle + "Rejouer" / "Rejouer les ratées", endless.
 
 ## Builder's calls (defaults chosen; flag if you disagree)
 
