@@ -16,6 +16,12 @@ def _load_pi() -> str:
     return _pi_digits
 
 
+@router.get("/pi/all")
+def get_all_pi():
+    digits = _load_pi()
+    return {"digits": digits, "length": len(digits)}
+
+
 @router.get("/pi")
 def get_pi(
     start: int = Query(default=0, ge=0),

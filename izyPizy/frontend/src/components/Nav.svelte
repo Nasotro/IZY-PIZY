@@ -15,6 +15,7 @@
     { to: '/training',   label: 'Training',   icon: '🧠' },
     { to: '/dictionary', label: 'Dictionary', icon: '📖' },
     { to: '/book',       label: 'Book',       icon: '📚' },
+    { to: '/pi',         label: 'Pi',         icon: 'π' },
   ];
 
   function isActive(to) {
