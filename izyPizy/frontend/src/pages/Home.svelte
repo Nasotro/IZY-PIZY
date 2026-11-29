@@ -21,7 +21,7 @@
   ];
 </script>
 
-<div class="w-full mx-auto px-4 py-6 md:py-12 lg:py-16 flex flex-col items-center gap-6 md:gap-12">
+<div class="w-full mx-auto px-4 py-6 md:py-6 lg:py-8 flex flex-col items-center gap-6 md:gap-8">
   <div class="text-center space-y-4 max-w-2xl">
     <p class="font-mono text-xs md:text-sm tracking-[0.3em] uppercase" style="color: var(--color-muted);">
       Memorize π · one story at a time
@@ -57,9 +57,5 @@
         <div class="flex-shrink-0 text-2xl md:text-3xl transition-transform duration-100 group-hover:translate-x-1" style="color: var(--color-accent);">→</div>
       </a>
     {/each}
-  </div>
-
-  <div class="mt-4 text-center font-mono text-sm md:text-base" style="color: var(--color-muted);">
-    <p>Pick a section above to get started</p>
   </div>
 </div>

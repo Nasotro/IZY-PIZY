@@ -234,7 +234,7 @@
   });
 </script>
 
-<div class="w-full mx-auto px-4 py-4 md:py-10 lg:py-12 flex flex-col items-center gap-4 md:gap-8">
+<div class="w-full mx-auto px-4 py-4 md:py-6 lg:py-8 flex flex-col items-center gap-4 md:gap-6">
   <h1 class="text-2xl md:text-3xl font-display self-start" style="color: var(--color-secondary);">🧠 Training</h1>
 
   <div class="w-full text-center">

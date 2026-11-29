@@ -58,7 +58,7 @@
 
 {#key tick}
 {#if isDesktop}
-<nav style="display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 50; background-color: var(--color-bg-secondary); border-bottom: 3px solid var(--color-border); height: 5rem; padding: 0 1.5rem;">
+<nav style="display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 50; background-color: var(--color-bg-secondary); border-bottom: 3px solid var(--color-border); height: 4rem; padding: 0 1.5rem;">
   
   <a href="#/" class="flex items-center gap-2 font-display text-xl" style="color: var(--color-secondary);">
     <span class="w-8 h-8 rounded-full flex items-center justify-center font-mono text-lg" style="background-color: var(--color-accent); color: var(--color-bg-tertiary); border: 2px solid var(--color-border); box-shadow: 2px 2px 0 0 var(--color-border);">π</span>

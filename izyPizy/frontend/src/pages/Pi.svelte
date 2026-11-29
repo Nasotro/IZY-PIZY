@@ -20,7 +20,7 @@
   });
 </script>
 
-<div class="w-full mx-auto px-4 py-4 md:py-8 lg:py-10 space-y-4">
+<div class="w-full mx-auto px-4 py-4 md:py-6 lg:py-8 space-y-4">
   <h1 class="text-2xl md:text-3xl font-display" style="color: var(--color-secondary);">π Digits</h1>
 
   {#if loading}

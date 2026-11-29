@@ -46,8 +46,8 @@
   }
 </script>
 
-<div class="w-full p-4 sm:p-6 md:p-8 lg:p-10">
-  <div class="flex items-center justify-between mb-4 md:mb-6">
+<div class="w-full p-4 sm:p-6 md:p-4 lg:p-6">
+  <div class="flex items-center justify-between mb-3 md:mb-4">
     <h1 class="text-2xl md:text-3xl font-display" style="color: var(--color-secondary);">Dictionary</h1>
     <button
       on:click={() => isGridMode = !isGridMode}
@@ -61,7 +61,7 @@
     <Loader message="Loading dictionary..." />
   {:else if isGridMode}
     <!-- 10×10 grid -->
-    <div class="grid grid-cols-10 gap-1 md:gap-2 text-center">
+    <div class="grid grid-cols-10 gap-1 md:gap-1.5 text-center">
     {#each pairs as num}
       {@const words = dictionary[num] ?? []}
       {@const isEmpty = words.length === 0}
