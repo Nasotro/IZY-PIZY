@@ -14,6 +14,7 @@ import {
   loadJSON,
   saveJSON,
   formatTime,
+  shouldCacheResource,
 } from '../src/lib/training.js';
 
 // 100 known digits of pi (10 groups of 10), group 1 = chars 10..19
@@ -130,4 +131,12 @@ test('formatTime renders MM:SS', () => {
   assert.equal(formatTime(0), '00:00');
   assert.equal(formatTime(75), '01:15');
   assert.equal(formatTime(600), '10:00');
+});
+
+test('shouldCacheResource: only pi is cached, stories and dictionary are fetched fresh', () => {
+  // pi.txt is immutable, so pi may be cached for the session; stories and
+  // dictionary change when the user edits them, so they must never be stale.
+  assert.equal(shouldCacheResource('pi'), true);
+  assert.equal(shouldCacheResource('stories'), false);
+  assert.equal(shouldCacheResource('dictionary'), false);
 });

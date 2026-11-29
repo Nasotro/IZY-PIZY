@@ -67,6 +67,15 @@ export function buildFlashcardDeck(dictionary, direction = 'random') {
   return deck;
 }
 
+// Only immutable resources may be cached for the session. pi.txt never
+// changes, but stories and the dictionary change whenever the user edits
+// them, so they must be fetched fresh on every call (see trainingData.js).
+const CACHEABLE_RESOURCES = new Set(['pi']);
+
+export function shouldCacheResource(name) {
+  return CACHEABLE_RESOURCES.has(name);
+}
+
 const hasLocalStorage = () => typeof localStorage !== 'undefined';
 
 export function loadJSON(key, fallback) {
