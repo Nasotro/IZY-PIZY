@@ -20,7 +20,7 @@
 - No backend changes. New modes verify client-side from cached `getAllPi()` / `getDictionary()` / `getStories()`.
 - Every mode must be infinitely replayable (owner requirement): digit mode gets an explicit end-of-pi state with Restart; block mode gets a done state with Restart; position and flashcards are endless by design.
 - Must keep working in offline local mode (`apiFetch` already handles it).
-- Unit tests run with `node --test tests/` from `izyPizy/frontend/` (node v23). Component verification = `npm run build` (there is no component test runner in this repo; keep components thin and put logic in `lib/training.js`).
+- Unit tests run with `node --test tests/*.test.js` from `izyPizy/frontend/` (node v23; the bare `node --test tests/` form fails on this Windows checkout because of the space in the path). Component verification = `npm run build` (there is no component test runner in this repo; keep components thin and put logic in `lib/training.js`).
 
 ## Review Focus
 
