@@ -4,6 +4,7 @@
   import Training from './pages/Training.svelte';
   import Dictionary from './pages/Dictionary.svelte';
   import Book from './pages/Book.svelte';
+  import Pi from './pages/Pi.svelte';
   import Login from './pages/Login.svelte';
   import Unauthorized from './pages/Unauthorized.svelte';
   import { onMount } from 'svelte';
@@ -20,6 +21,7 @@
 
   const routes = {
     '/': Home,
+    '/pi': Pi,
     '/login': Login,
     '/unauthorized': Unauthorized,
   };
@@ -139,6 +141,8 @@
     <Dictionary />
   {:else if currentRoute === '/book'}
     <Book />
+  {:else if currentRoute === '/pi'}
+    <Pi />
   {:else if currentRoute === '/login'}
     <Login />
   {:else if currentRoute === '/unauthorized'}

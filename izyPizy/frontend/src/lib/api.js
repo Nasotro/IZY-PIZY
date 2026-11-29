@@ -38,6 +38,8 @@ export async function apiFetch(path, options = {}) {
 export const getPi = (start = 0, length = 10) =>
   apiFetch(`/pi?start=${start}&length=${length}`);
 
+export const getAllPi = () => apiFetch('/pi/all');
+
 // Dictionary
 export const getDictionary = () => apiFetch('/dictionary');
 
