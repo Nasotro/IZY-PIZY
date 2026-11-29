@@ -5,6 +5,7 @@
   import Loader from '../components/Loader.svelte';
   import TrainingDigit from '../components/training/TrainingDigit.svelte';
   import TrainingBlock from '../components/training/TrainingBlock.svelte';
+  import TrainingPosition from '../components/training/TrainingPosition.svelte';
 
   const LS_MODE_KEY = 'izipizy_training_mode';
   const LS_SETTINGS_KEY = 'izipizy_training_settings';
@@ -78,7 +79,7 @@
   {:else if mode === 'block'}
     <TrainingBlock {pi} {maxBookDigits} {settings} />
   {:else if mode === 'position'}
-    <p class="text-center py-12 text-base md:text-lg" style="color: var(--color-muted);">Position mode — coming next.</p>
+    <TrainingPosition {pi} {maxBookDigits} {settings} />
   {:else if mode === 'flashcards'}
     <p class="text-center py-12 text-base md:text-lg" style="color: var(--color-muted);">Flashcards mode — coming next.</p>
   {/if}
