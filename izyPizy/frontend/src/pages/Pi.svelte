@@ -29,7 +29,7 @@
     <p class="text-center text-red-500 py-12 text-base md:text-lg">{error}</p>
   {:else}
     <div
-      class="rounded-lg border-2 shadow-retro p-3 md:p-5 flex flex-wrap gap-x-4 gap-y-2 select-all font-mono text-base md:text-lg font-bold"
+      class="rounded-lg border-2 shadow-retro p-3 md:p-5 flex flex-wrap gap-x-4 gap-y-2 font-mono text-base md:text-lg font-bold"
       style="background-color: var(--color-dominant); border-color: var(--color-border); color: var(--color-secondary);"
     >
       {#each groups as group}
