@@ -57,10 +57,16 @@ export function nextRandomGroup(maxGroup, current, rng = Math.random) {
   return g === current ? (g + 1 + drawRandomGroup(maxGroup - 1, rng)) % maxGroup : g;
 }
 
-// Even starts keep the 2-digit pairs aligned; maxStart is the last valid start.
-export function drawEvenStart(maxStart, current, rng = Math.random) {
-  const pairs = Math.floor(maxStart / 2) + 1;
-  return 2 * nextRandomGroup(pairs, Math.floor(current / 2), rng);
+// A block start needs 10 digits of context before it, hence min = 10.
+export function drawStart(min, max, current, rng = Math.random) {
+  if (max <= min) return min;
+  return min + nextRandomGroup(max - min + 1, current - min, rng);
+}
+
+// Even starts keep the 2-digit pairs aligned (min assumed even); never the current one.
+export function drawEvenStart(min, max, current, rng = Math.random) {
+  const pairs = Math.floor((max - min) / 2) + 1;
+  return min + 2 * nextRandomGroup(pairs, Math.floor((current - min) / 2), rng);
 }
 
 export function buildFlashcardDeck(dictionary, direction = 'random') {

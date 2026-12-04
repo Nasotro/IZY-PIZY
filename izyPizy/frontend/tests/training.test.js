@@ -12,6 +12,7 @@ import {
   drawRandomGroup,
   nextRandomGroup,
   drawEvenStart,
+  drawStart,
   buildFlashcardDeck,
   loadJSON,
   saveJSON,
@@ -102,19 +103,30 @@ test('nextRandomGroup never repeats the current group', () => {
   assert.equal(nextRandomGroup(0, 3, () => 0.9), 0);
 });
 
+test('drawStart stays inside [min, max] and never repeats the current start', () => {
+  for (let i = 0; i < 200; i++) {
+    const s = drawStart(10, 94, -1);
+    assert.ok(s >= 10 && s <= 94);
+  }
+  for (let current = 10; current <= 94; current += 7) {
+    assert.notEqual(drawStart(10, 94, current, () => (current - 10) / 85), current);
+  }
+  assert.equal(drawStart(10, 10, 10), 10);
+});
+
 test('drawEvenStart only returns even starts inside the range', () => {
   for (let i = 0; i < 200; i++) {
-    const s = drawEvenStart(9, -1);
+    const s = drawEvenStart(10, 19, -1);
     assert.equal(s % 2, 0);
-    assert.ok(s >= 0 && s <= 9);
+    assert.ok(s >= 10 && s <= 19);
   }
   // pins the raw draw on the current start: the result must still move away
-  for (let current = 0; current <= 8; current += 2) {
-    const s = drawEvenStart(9, current, () => current / 10);
+  for (let current = 10; current <= 18; current += 2) {
+    const s = drawEvenStart(10, 19, current, () => (current - 10) / 10);
     assert.notEqual(s, current);
     assert.equal(s % 2, 0);
   }
-  assert.equal(drawEvenStart(0, 0, () => 0.9), 0);
+  assert.equal(drawEvenStart(10, 10, 10, () => 0.9), 10);
 });
 
 test('buildFlashcardDeck creates one card per word and skips empty entries', () => {

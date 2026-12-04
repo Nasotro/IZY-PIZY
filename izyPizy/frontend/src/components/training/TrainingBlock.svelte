@@ -1,6 +1,6 @@
 <script>
   import { onMount, tick } from 'svelte';
-  import { expectedBlock, checkBlockAnswer, clampGroup, nextRandomGroup, drawEvenStart, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
+  import { expectedBlock, checkBlockAnswer, drawStart, drawEvenStart, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
 
   // Props provided by the Training shell
   export let pi = '';
@@ -30,15 +30,16 @@
 
   let errorStopped = false;
 
-  // a block needs 10 digits, so the last valid start is 10 digits before the ceiling
+  // the prompt shows the 10 digits before the block, so a start needs >= 10 digits of context
   $: maxStart = Math.max(maxBookDigits - 10, 0);
-  $: if (maxBookDigits >= 10) {
-    const clamped = clampGroup(start, maxStart + 1);
+  $: if (maxBookDigits >= 20) {
+    const clamped = Math.min(Math.max(start, 10), maxStart);
     if (clamped !== start) { start = clamped; saveJSON(LS_KEY, start); }
   }
+  $: context = pi.slice(Math.max(start - 10, 0), start);
 
   function nextStart() {
-    return startMode === 'even' ? drawEvenStart(maxStart, start) : nextRandomGroup(maxStart + 1, start);
+    return startMode === 'even' ? drawEvenStart(10, maxStart, start) : drawStart(10, maxStart, start);
   }
 
   function clearFeedback() {
@@ -97,7 +98,7 @@
   }
 
   function submit() {
-    if (errorStopped || maxBookDigits < 10) return;
+    if (errorStopped || maxBookDigits < 20) return;
     const input = inputValue.replace(/\D/g, '');
     if (input.length !== 10) return;
     inputValue = '';
@@ -137,19 +138,19 @@
 </script>
 
 <div class="w-full flex flex-col items-center gap-4 md:gap-6">
-  {#if maxBookDigits < 10}
+  {#if maxBookDigits < 20}
     <div class="text-center py-12 space-y-4">
-      <p class="text-lg md:text-xl font-display" style="color: var(--color-secondary);">No stories yet.</p>
-      <p class="text-sm md:text-base" style="color: var(--color-muted);">Block mode trains on the 10-digit blocks covered by your Story Book. Add stories first.</p>
+      <p class="text-lg md:text-xl font-display" style="color: var(--color-secondary);">Not enough covered yet.</p>
+      <p class="text-sm md:text-base" style="color: var(--color-muted);">Block mode shows 10 known digits and asks for the next 10, so it needs at least 20 digits covered by your Story Book.</p>
       <a href="#/book" class="inline-block min-h-[44px] md:min-h-[48px] px-6 md:px-8 text-sm md:text-base btn-retro btn-retro-primary leading-[44px] md:leading-[48px]">📖 Open the Book</a>
     </div>
   {:else}
     <div class="w-full text-center">
-      <span class="font-mono text-xs md:text-sm tracking-[0.25em] uppercase" style="color: var(--color-muted);">Start position</span>
-      <p class="text-5xl md:text-6xl lg:text-7xl font-display leading-none mt-1" style="color: var(--color-accent); text-shadow: 3px 3px 0 var(--color-bg-secondary);">
-        {start} <span class="text-2xl md:text-3xl" style="color: var(--color-muted);">/ {maxStart}</span>
+      <span class="font-mono text-xs md:text-sm tracking-[0.25em] uppercase" style="color: var(--color-muted);">Known</span>
+      <p class="font-mono text-3xl md:text-4xl lg:text-5xl font-bold tracking-[0.2em] mt-1 select-none" style="color: var(--color-secondary);">
+        {context}
       </p>
-      <p class="font-mono text-xs md:text-sm mt-1" style="color: var(--color-muted);">digits {start + 1}–{start + 10} of π</p>
+      <p class="font-mono text-xs md:text-sm mt-2" style="color: var(--color-muted);">Type the next 10 digits</p>
       {#if settings.timerMode}
         <p class="text-2xl md:text-3xl font-mono font-bold mt-2" style="color: var(--color-secondary);">
           {formatTime(elapsedTime)}
@@ -215,7 +216,7 @@
 
     {#if errorStopped}
       <div class="flex flex-col items-center gap-4 w-full">
-        <p class="text-base md:text-lg">Missed the block at position <span class="font-bold text-theme-accent">{start}</span></p>
+        <p class="text-base md:text-lg">Missed that block.</p>
         <button
           on:click={reset}
           class="min-h-[44px] md:min-h-[48px] px-8 md:px-10 text-base md:text-lg btn-retro btn-retro-primary"
