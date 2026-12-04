@@ -29,13 +29,13 @@ export function shuffle(arr) {
   return out;
 }
 
-export function expectedBlock(pi, group) {
-  const start = group * 10;
+// A block is any 10 consecutive digits: `start` is a digit index, not a group number.
+export function expectedBlock(pi, start) {
   return pi.slice(start, start + 10);
 }
 
-export function checkBlockAnswer(pi, group, input) {
-  return input === expectedBlock(pi, group);
+export function checkBlockAnswer(pi, start, input) {
+  return input === expectedBlock(pi, start);
 }
 
 export function isValidPositionAnswer(pi, maxBookDigits, bloc, answer) {

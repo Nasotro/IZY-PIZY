@@ -76,7 +76,7 @@
   function drawBlock() {
     if (maxGroup <= 0) return;
     blocGroup = nextRandomGroup(maxGroup, blocGroup);
-    bloc = expectedBlock(pi, blocGroup);
+    bloc = expectedBlock(pi, blocGroup * 10);
     lastResult = null;
     revealedAnswer = null;
     inputValue = '';

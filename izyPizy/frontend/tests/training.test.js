@@ -46,16 +46,19 @@ test('clampGroup clamps into [0, maxGroup-1] and returns 0 when there is no grou
   assert.equal(clampGroup(3, 0), 0);
 });
 
-test('expectedBlock slices 10 digits starting at group*10', () => {
+test('expectedBlock slices 10 digits starting at any digit index', () => {
   assert.equal(expectedBlock(PI, 0), '3141592653');
-  assert.equal(expectedBlock(PI, 1), '5897932384');
-  assert.equal(expectedBlock(PI, 9), '5342117067');
+  assert.equal(expectedBlock(PI, 10), '5897932384');
+  assert.equal(expectedBlock(PI, 54), PI.slice(54, 64));
+  assert.equal(expectedBlock(PI, 90), '5342117067');
+  assert.equal(expectedBlock(PI, 94), PI.slice(94, 100));
 });
 
 test('checkBlockAnswer is a strict equality against the expected block', () => {
-  assert.equal(checkBlockAnswer(PI, 1, '5897932384'), true);
-  assert.equal(checkBlockAnswer(PI, 1, '5897932385'), false);
-  assert.equal(checkBlockAnswer(PI, 1, '589793238'), false);
+  assert.equal(checkBlockAnswer(PI, 10, '5897932384'), true);
+  assert.equal(checkBlockAnswer(PI, 10, '5897932385'), false);
+  assert.equal(checkBlockAnswer(PI, 10, '589793238'), false);
+  assert.equal(checkBlockAnswer(PI, 54, PI.slice(54, 64)), true);
 });
 
 test('isValidPositionAnswer accepts the true offset inside the learned range', () => {
