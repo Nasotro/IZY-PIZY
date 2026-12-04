@@ -1,6 +1,6 @@
 <script>
   import { onMount, tick } from 'svelte';
-  import { expectedBlock, checkBlockAnswer, clampGroup, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
+  import { expectedBlock, checkBlockAnswer, clampGroup, nextRandomGroup, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
   import DigitLines from './DigitLines.svelte';
 
   // Props provided by the Training shell
@@ -32,7 +32,7 @@
 
   $: maxGroup = Math.floor(maxBookDigits / 10);
   // group may equal maxGroup (done state); clamp only stale values beyond it
-  $: if (maxGroup > 0 && group > maxGroup) { group = maxGroup; saveJSON(LS_KEY, group); }
+  $: if (maxGroup > 0 && group > maxGroup - 1) { group = maxGroup - 1; saveJSON(LS_KEY, group); }
   $: done = maxGroup > 0 && group >= maxGroup;
   $: knownDigits = pi.slice(0, group * 10);
 
@@ -85,7 +85,7 @@
     if (checkBlockAnswer(pi, group, input)) {
       lastResult = 'correct';
       expected = '';
-      group += 1;
+      group = nextRandomGroup(maxGroup, group);
       saveJSON(LS_KEY, group);
       flashTimer = setTimeout(() => { lastResult = null; }, 600);
     } else {
@@ -105,8 +105,8 @@
   }
 
   function reset() {
-    group = 0;
-    saveJSON(LS_KEY, 0);
+    group = maxGroup > 0 ? nextRandomGroup(maxGroup, -1) : 0;
+    saveJSON(LS_KEY, group);
     lastResult = null;
     expected = '';
     inputValue = '';

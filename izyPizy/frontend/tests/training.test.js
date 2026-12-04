@@ -10,6 +10,7 @@ import {
   checkBlockAnswer,
   isValidPositionAnswer,
   drawRandomGroup,
+  nextRandomGroup,
   buildFlashcardDeck,
   loadJSON,
   saveJSON,
@@ -84,6 +85,17 @@ test('drawRandomGroup stays inside [0, maxGroup-1]', () => {
   assert.equal(drawRandomGroup(5, () => 0), 0);
   assert.equal(drawRandomGroup(5, () => 0.999), 4);
   assert.equal(drawRandomGroup(0, () => 0.5), 0);
+});
+
+test('nextRandomGroup never repeats the current group', () => {
+  // rng pins the raw draw to the current group; the result must still move away
+  for (let current = 0; current < 4; current++) {
+    const next = nextRandomGroup(4, current, () => current / 4);
+    assert.notEqual(next, current);
+    assert.ok(next >= 0 && next < 4);
+  }
+  assert.equal(nextRandomGroup(1, 0, () => 0.9), 0);
+  assert.equal(nextRandomGroup(0, 3, () => 0.9), 0);
 });
 
 test('buildFlashcardDeck creates one card per word and skips empty entries', () => {

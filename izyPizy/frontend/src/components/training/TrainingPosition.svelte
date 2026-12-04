@@ -1,6 +1,6 @@
 <script>
   import { onMount, tick } from 'svelte';
-  import { drawRandomGroup, expectedBlock, isValidPositionAnswer, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
+  import { nextRandomGroup, expectedBlock, isValidPositionAnswer, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
 
   // Props provided by the Training shell
   export let pi = '';
@@ -75,7 +75,7 @@
 
   function drawBlock() {
     if (maxGroup <= 0) return;
-    blocGroup = drawRandomGroup(maxGroup);
+    blocGroup = nextRandomGroup(maxGroup, blocGroup);
     bloc = expectedBlock(pi, blocGroup);
     lastResult = null;
     revealedAnswer = null;

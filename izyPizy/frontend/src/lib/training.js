@@ -49,6 +49,14 @@ export function drawRandomGroup(maxGroup, rng = Math.random) {
   return Math.floor(rng() * maxGroup);
 }
 
+// Next random group, never the one just answered (block mode is not sequential).
+export function nextRandomGroup(maxGroup, current, rng = Math.random) {
+  if (maxGroup <= 1) return 0;
+  const g = drawRandomGroup(maxGroup, rng);
+  // Same group: step forward by 1..maxGroup-1, wrapping around.
+  return g === current ? (g + 1 + drawRandomGroup(maxGroup - 1, rng)) % maxGroup : g;
+}
+
 export function buildFlashcardDeck(dictionary, direction = 'random') {
   const deck = [];
   for (const entry of dictionary ?? []) {
