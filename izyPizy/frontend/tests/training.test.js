@@ -11,6 +11,7 @@ import {
   isValidPositionAnswer,
   drawRandomGroup,
   nextRandomGroup,
+  drawEvenStart,
   buildFlashcardDeck,
   loadJSON,
   saveJSON,
@@ -99,6 +100,21 @@ test('nextRandomGroup never repeats the current group', () => {
   }
   assert.equal(nextRandomGroup(1, 0, () => 0.9), 0);
   assert.equal(nextRandomGroup(0, 3, () => 0.9), 0);
+});
+
+test('drawEvenStart only returns even starts inside the range', () => {
+  for (let i = 0; i < 200; i++) {
+    const s = drawEvenStart(9, -1);
+    assert.equal(s % 2, 0);
+    assert.ok(s >= 0 && s <= 9);
+  }
+  // pins the raw draw on the current start: the result must still move away
+  for (let current = 0; current <= 8; current += 2) {
+    const s = drawEvenStart(9, current, () => current / 10);
+    assert.notEqual(s, current);
+    assert.equal(s % 2, 0);
+  }
+  assert.equal(drawEvenStart(0, 0, () => 0.9), 0);
 });
 
 test('buildFlashcardDeck creates one card per word and skips empty entries', () => {

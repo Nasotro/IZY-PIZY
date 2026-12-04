@@ -57,6 +57,12 @@ export function nextRandomGroup(maxGroup, current, rng = Math.random) {
   return g === current ? (g + 1 + drawRandomGroup(maxGroup - 1, rng)) % maxGroup : g;
 }
 
+// Even starts keep the 2-digit pairs aligned; maxStart is the last valid start.
+export function drawEvenStart(maxStart, current, rng = Math.random) {
+  const pairs = Math.floor(maxStart / 2) + 1;
+  return 2 * nextRandomGroup(pairs, Math.floor(current / 2), rng);
+}
+
 export function buildFlashcardDeck(dictionary, direction = 'random') {
   const deck = [];
   for (const entry of dictionary ?? []) {

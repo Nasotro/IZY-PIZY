@@ -1,6 +1,6 @@
 <script>
   import { onMount, tick } from 'svelte';
-  import { expectedBlock, checkBlockAnswer, clampGroup, nextRandomGroup, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
+  import { expectedBlock, checkBlockAnswer, clampGroup, nextRandomGroup, drawEvenStart, loadJSON, saveJSON, formatTime } from '../../lib/training.js';
 
   // Props provided by the Training shell
   export let pi = '';
@@ -10,11 +10,9 @@
   const LS_KEY = 'izipizy_block_start';
   const LS_MODE_KEY = 'izipizy_block_mode';
 
-  // 'random' draws a new start after each correct answer, 'fixed' drills one start
-  const stored = loadJSON(LS_MODE_KEY, { mode: 'random', fixedStart: 0 });
-  let startMode = stored.mode === 'fixed' ? 'fixed' : 'random';
-  let fixedStart = Number.isInteger(stored.fixedStart) ? stored.fixedStart : 0;
-  let fixedValue = String(fixedStart);
+  // 'random' starts anywhere, 'even' keeps every block on an even digit index (pairs aligned)
+  const stored = loadJSON(LS_MODE_KEY, { mode: 'random' });
+  let startMode = stored.mode === 'even' ? 'even' : 'random';
 
   let start = loadJSON(LS_KEY, 0) || 0;
   let inputValue = '';
@@ -40,7 +38,7 @@
   }
 
   function nextStart() {
-    return startMode === 'fixed' ? clampGroup(fixedStart, maxStart + 1) : nextRandomGroup(maxStart + 1, start);
+    return startMode === 'even' ? drawEvenStart(maxStart, start) : nextRandomGroup(maxStart + 1, start);
   }
 
   function clearFeedback() {
@@ -54,23 +52,9 @@
     startMode = m;
     start = nextStart();
     saveJSON(LS_KEY, start);
-    saveJSON(LS_MODE_KEY, { mode: m, fixedStart });
+    saveJSON(LS_MODE_KEY, { mode: m });
     clearFeedback();
     resetTimer();
-    tick().then(() => inputEl?.focus());
-  }
-
-  function applyFixedStart() {
-    const n = parseInt(fixedValue, 10);
-    fixedStart = clampGroup(isNaN(n) ? 0 : n, maxStart + 1);
-    fixedValue = String(fixedStart);
-    saveJSON(LS_MODE_KEY, { mode: startMode, fixedStart });
-    if (startMode === 'fixed') {
-      start = fixedStart;
-      saveJSON(LS_KEY, start);
-      clearFeedback();
-      resetTimer();
-    }
     tick().then(() => inputEl?.focus());
   }
 
@@ -148,7 +132,6 @@
   }
 
   onMount(() => {
-    if (maxBookDigits >= 10 && startMode === 'fixed') start = clampGroup(fixedStart, maxStart + 1);
     tick().then(() => inputEl?.focus());
   });
 </script>
@@ -183,31 +166,13 @@
         🎲 Random
       </button>
       <button
-        on:click={() => setMode('fixed')}
-        aria-pressed={startMode === 'fixed'}
-        class="min-h-[44px] md:min-h-[48px] px-4 md:px-5 text-sm md:text-base btn-retro {startMode === 'fixed' ? 'btn-retro-primary' : 'btn-retro-secondary'}"
+        on:click={() => setMode('even')}
+        aria-pressed={startMode === 'even'}
+        class="min-h-[44px] md:min-h-[48px] px-4 md:px-5 text-sm md:text-base btn-retro {startMode === 'even' ? 'btn-retro-primary' : 'btn-retro-secondary'}"
       >
-        📍 Fixed start
+        ✌️ Even start
       </button>
     </div>
-
-    {#if startMode === 'fixed'}
-      <div class="w-full max-w-md">
-        <label class="block text-sm md:text-base font-mono font-bold uppercase tracking-wider mb-2" style="color: var(--color-secondary);" for="block-start-input">
-          Start at (0–{maxStart})
-        </label>
-        <input
-          id="block-start-input"
-          type="number"
-          min="0"
-          max={maxStart}
-          bind:value={fixedValue}
-          on:change={applyFixedStart}
-          on:keydown={(e) => { if (e.key === 'Enter') applyFixedStart(); }}
-          class="w-full min-h-[44px] md:min-h-[48px] input-retro px-3 font-mono text-sm md:text-base"
-        />
-      </div>
-    {/if}
 
     <div class="w-full max-w-md flex flex-col items-center gap-3">
       <input
