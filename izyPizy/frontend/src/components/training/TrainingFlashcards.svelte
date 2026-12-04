@@ -60,6 +60,16 @@
     }
   }
 
+  function skip() {
+    if (!revealed || finished) return;
+    if (index + 1 >= deck.length) {
+      finished = true;
+      return;
+    }
+    index += 1;
+    revealed = false;
+  }
+
   function replayMissed() {
     deck = shuffle(sessionResults.filter((r) => !r.ok).map((r) => r.card));
     index = 0;
@@ -78,7 +88,8 @@
     if (loading || deck.length === 0 || finished) return;
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
-      reveal();
+      if (revealed) skip();
+      else reveal();
     } else if (e.key === '1') {
       assess(false);
     } else if (e.key === '2') {
@@ -151,6 +162,7 @@
         {/each}
       </div>
       <p class="font-mono text-sm" style="color: var(--color-muted);">Card {index + 1} / {total}</p>
+      <p class="font-mono text-xs" style="color: var(--color-muted);">Space: reveal, then again to skip</p>
     </div>
 
     <div
